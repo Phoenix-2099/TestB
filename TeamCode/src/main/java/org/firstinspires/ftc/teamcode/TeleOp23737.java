@@ -84,7 +84,7 @@ public class TeleOp23737 extends LinearOpMode {
         LBXEncoder.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         LFYEncoder.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        ///Limelight
+        /*Limelight
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
 
         telemetry.setMsTransmissionInterval(11);
@@ -94,9 +94,9 @@ public class TeleOp23737 extends LinearOpMode {
         /*
          * Starts polling for data.
          */
-        limelight.start();
+        /*limelight.start();
 
-
+*/
 
         ///PIDF stuff
        /* PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
@@ -118,6 +118,8 @@ public class TeleOp23737 extends LinearOpMode {
             double vertical = -gamepad1.left_stick_y;
             double horizontal = -gamepad1.left_stick_x;
             double pivot = -gamepad1.right_stick_x;
+            float intakein = gamepad1.left_trigger;
+            float outtake = gamepad1.right_trigger;
 
 // Mecanum drive calculations
             double lfPower = vertical - horizontal - pivot;
@@ -145,13 +147,6 @@ public class TeleOp23737 extends LinearOpMode {
 
 
 
-
-            if (gamepad1.x) {
-                intake.setPower(.75);
-            }
-            if (gamepad1.y) {
-                intake.setPower(-1);
-            }
             if (gamepad1.a) {
                 turret.setPower(1);
             }
@@ -159,7 +154,14 @@ public class TeleOp23737 extends LinearOpMode {
                 turret.setPower(0);
                 intake.setPower(0);
             }
-
+            if (intakein > 0) {
+                intake.setmotordirection(forward);
+                intake.setPower(intakein);
+            }if (outtake > 0) {
+                intake.setmotordirection(reverse);
+                intake.setPower(outtake);
+            }else
+                    intake.setPower(0);}
 
             if (gamepad1.dpad_up) {
                 gate.setPosition(15); // these values are random
@@ -176,7 +178,7 @@ public class TeleOp23737 extends LinearOpMode {
                 flower1.setPosition(360);
                 flower2.setPosition(360);
             }
-            //limelight
+            /*limelight
             YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
             limelight.updateRobotOrientation(orientation.getYaw(AngleUnit.DEGREES));
             LLResult result = limelight.getLatestResult();
@@ -185,10 +187,10 @@ public class TeleOp23737 extends LinearOpMode {
                     Pose3D botpose = result.getBotpose_MT2();
                     // Use botpose data
                 }
-            }
+            }*/
         }
 
-        // how many degrees back is your limelight rotated from perfectly vertical?
+        /* how many degrees back is your limelight rotated from perfectly vertical?
         double limelightMountAngleDegrees = 25.0;
 
         // distance from the center of the Limelight lens to the floor
@@ -202,7 +204,7 @@ public class TeleOp23737 extends LinearOpMode {
 
         //calculate distance
         double distanceFromLimelightToGoalInches = (goalHeightInches - limelightLensHeightInches) / Math.tan(angleToGoalRadians);
-
+*/
     }
 }
 
